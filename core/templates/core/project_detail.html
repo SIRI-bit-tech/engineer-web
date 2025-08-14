@@ -1,0 +1,303 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block meta_description %}{{ project.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5 bg-light" style="margin-top: 76px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-3">{{ project.title }}</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{% url 'core:home' %}" class="text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'core:projects' %}" class="text-decoration-none">Projects</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Details -->
+<section class="project-details py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Project Image Gallery -->
+            <div class="col-lg-8 mb-4 mb-lg-0">
+                <!-- Main Image -->
+                <div class="project-main-image mb-4">
+                    <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="img-fluid rounded shadow">
+                </div>
+                
+                <!-- Project Gallery -->
+                {% if project.images.all %}
+                <div class="project-gallery">
+                    <h3 class="mb-4">Project Gallery</h3>
+                    <div class="row g-3">
+                        {% for image in project.images.all %}
+                        <div class="col-md-4 col-6">
+                            <div class="gallery-item">
+                                <img src="{{ image.image.url }}" alt="{{ image.caption|default:project.title }}" class="img-fluid rounded shadow-sm gallery-image" data-caption="{{ image.caption|default:'' }}">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Project Information -->
+            <div class="col-lg-4">
+                <div class="project-info-card bg-light p-4 rounded shadow-sm mb-4">
+                    <h3 class="mb-4">Project Information</h3>
+                    <ul class="list-unstyled project-info-list">
+                        <li class="d-flex mb-3">
+                            <span class="info-label fw-bold me-2">Client:</span>
+                            <span class="info-value flex-grow-1">{{ project.client }}</span>
+                        </li>
+                        <li class="d-flex mb-3">
+                            <span class="info-label fw-bold me-2">Category:</span>
+                            <span class="info-value flex-grow-1">{{ project.get_category_display }}</span>
+                        </li>
+                        <li class="d-flex mb-3">
+                            <span class="info-label fw-bold me-2">Location:</span>
+                            <span class="info-value flex-grow-1">{{ project.location }}</span>
+                        </li>
+                        <li class="d-flex mb-3">
+                            <span class="info-label fw-bold me-2">Completed:</span>
+                            <span class="info-value flex-grow-1">{{ project.completed_date|date:"F Y" }}</span>
+                        </li>
+                    </ul>
+                    <hr>
+                    <h5 class="mb-3">Share This Project</h5>
+                    <div class="social-share">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="btn btn-outline-primary me-2 mb-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/intent/tweet?text={{ project.title }}&url={{ request.build_absolute_uri }}" target="_blank" class="btn btn-outline-primary me-2 mb-2"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}&title={{ project.title }}" target="_blank" class="btn btn-outline-primary me-2 mb-2"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:?subject={{ project.title }}&body=Check out this project: {{ request.build_absolute_uri }}" class="btn btn-outline-primary mb-2"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="cta-card bg-primary text-white p-4 rounded shadow-sm">
+                    <h4 class="mb-3">Need a Similar Project?</h4>
+                    <p class="mb-4">Contact us today to discuss your project requirements and get a free consultation.</p>
+                    <a href="{% url 'core:contact' %}" class="btn btn-light rounded-pill w-100">Contact Us</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Project Description -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="project-description">
+                    <h3 class="mb-4">Project Overview</h3>
+                    <p>{{ project.description|linebreaks }}</p>
+                    
+                    <!-- Project Features (sample, would need to be added to the model) -->
+                    <div class="project-features mt-5">
+                        <h3 class="mb-4">Key Features</h3>
+                        <div class="row g-4">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="feature-item d-flex">
+                                    <div class="feature-icon bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-check fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-2">Quality Materials</h5>
+                                        <p class="mb-0">Only the highest quality materials were used in this project.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <div class="feature-item d-flex">
+                                    <div class="feature-icon bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-clock fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-2">On-Time Delivery</h5>
+                                        <p class="mb-0">The project was completed on schedule and within budget.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <div class="feature-item d-flex">
+                                    <div class="feature-icon bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-cogs fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-2">Technical Excellence</h5>
+                                        <p class="mb-0">Advanced engineering techniques were applied throughout.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <div class="feature-item d-flex">
+                                    <div class="feature-icon bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-shield-alt fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-2">Safety Compliant</h5>
+                                        <p class="mb-0">All safety regulations and standards were strictly followed.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Projects -->
+<section class="related-projects py-5 bg-light mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Explore More</h6>
+                    <h2 class="display-5 fw-bold">Related Projects</h2>
+                    <p class="lead">Discover more projects similar to {{ project.title }}.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for related_project in related_projects %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card project-card h-100 border-0 shadow-sm">
+                    <div class="project-img position-relative overflow-hidden">
+                        <img src="{{ related_project.featured_image.url }}" alt="{{ related_project.title }}" class="card-img-top">
+                        <div class="project-overlay d-flex align-items-center justify-content-center">
+                            <a href="{% url 'core:project_detail' related_project.id %}" class="btn btn-primary rounded-circle"><i class="fas fa-link"></i></a>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-2">{{ related_project.get_category_display }}</span>
+                        <h4 class="card-title mb-3"><a href="{% url 'core:project_detail' related_project.id %}" class="text-decoration-none text-dark">{{ related_project.title }}</a></h4>
+                        <p class="card-text">{{ related_project.description|truncatechars:100 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-4 pt-0">
+                        <a href="{% url 'core:project_detail' related_project.id %}" class="btn btn-primary rounded-pill">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>No related projects found.</p>
+                <a href="{% url 'core:projects' %}" class="btn btn-primary rounded-pill">View All Projects</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 mt-5" style="background: linear-gradient(rgba(13, 110, 253, 0.9), rgba(13, 110, 253, 0.9)), url('/static/images/cta-bg.jpg') no-repeat center center; background-size: cover;">
+    <div class="container">
+        <div class="row justify-content-center text-center text-white">
+            <div class="col-lg-8">
+                <h2 class="display-4 fw-bold mb-4">Ready to Start Your Project?</h2>
+                <p class="lead mb-4">Our team of experienced engineers and project managers is ready to help bring your vision to life. Contact us today to discuss your project requirements.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-light btn-lg rounded-pill px-5">Get a Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Gallery image styling */
+    .gallery-image {
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .gallery-image:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Project info card styling */
+    .project-info-list .info-label {
+        min-width: 100px;
+    }
+    
+    /* Related project styling */
+    .project-img img {
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(13, 110, 253, 0.7);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .project-card:hover .project-overlay {
+        opacity: 1;
+    }
+    
+    .project-overlay a {
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        text-align: center;
+        background-color: white !important;
+        color: var(--bs-primary) !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Simple lightbox for gallery images
+    document.addEventListener('DOMContentLoaded', function() {
+        const galleryImages = document.querySelectorAll('.gallery-image');
+        
+        galleryImages.forEach(image => {
+            image.addEventListener('click', function() {
+                const src = this.getAttribute('src');
+                const caption = this.getAttribute('data-caption');
+                
+                // Create modal elements
+                const modal = document.createElement('div');
+                modal.classList.add('modal', 'fade', 'gallery-modal');
+                modal.setAttribute('tabindex', '-1');
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">${caption || 'Project Image'}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <img src="${src}" class="img-fluid" alt="${caption || 'Project Image'}">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                
+                // Initialize and show the modal
+                const modalInstance = new bootstrap.Modal(modal);
+                modalInstance.show();
+                
+                // Remove modal from DOM after it's hidden
+                modal.addEventListener('hidden.bs.modal', function() {
+                    document.body.removeChild(modal);
+                });
+            });
+        });
+    });
+</script>
+{% endblock %} 

@@ -1,0 +1,285 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block meta_description %}Learn about Industrial Solutions - our history, mission, values, and the expert team behind our engineering and construction services.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5 bg-light" style="margin-top: 76px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-3">About Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{% url 'core:home' %}" class="text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Overview -->
+<section class="overview-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <img src="/static/images/about-company.jpg" alt="Industrial Solutions Company" class="img-fluid rounded shadow-lg">
+            </div>
+            <div class="col-lg-6">
+                <div class="section-title mb-4">
+                    <h6 class="text-primary text-uppercase fw-bold">Our Company</h6>
+                    <h2 class="display-5 fw-bold">Leading Engineering & Construction Solutions</h2>
+                </div>
+                <p class="lead mb-4">For over two decades, Industrial Solutions has been at the forefront of industrial engineering and construction, delivering exceptional results for our clients around the world.</p>
+                <p class="mb-4">Founded in 2000, our company has grown from a small engineering firm to a full-service industrial solutions provider. We specialize in construction, mechanical work, electrical systems, and comprehensive project management services for industrial and commercial clients.</p>
+                <p class="mb-4">Our strength lies in our team of experienced engineers, technicians, and project managers who bring a wealth of knowledge and expertise to every project. We pride ourselves on our ability to deliver high-quality, innovative solutions that meet and exceed our clients' expectations.</p>
+                <div class="d-flex flex-wrap mt-4">
+                    <div class="me-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fas fa-medal fa-2x"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">20+</h4>
+                                <p class="mb-0">Years of Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fas fa-globe fa-2x"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">30+</h4>
+                                <p class="mb-0">Countries Served</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Values -->
+<section class="mission-section py-5 bg-light mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Our Mission & Values</h6>
+                    <h2 class="display-5 fw-bold">What Drives Us Forward</h2>
+                    <p class="lead">Our mission and values form the foundation of everything we do at Industrial Solutions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-box bg-primary text-white rounded p-3 me-3">
+                                <i class="fas fa-crosshairs fa-2x"></i>
+                            </div>
+                            <h3 class="fw-bold mb-0">Our Mission</h3>
+                        </div>
+                        <p class="card-text">To deliver innovative, high-quality engineering and construction solutions that exceed client expectations while maintaining the highest standards of safety, integrity, and environmental responsibility.</p>
+                        <p class="card-text">We are committed to fostering long-term relationships with our clients by providing exceptional service and value through the expertise and dedication of our talented team.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-box bg-primary text-white rounded p-3 me-3">
+                                <i class="fas fa-star fa-2x"></i>
+                            </div>
+                            <h3 class="fw-bold mb-0">Our Vision</h3>
+                        </div>
+                        <p class="card-text">To be the leading provider of engineering and construction solutions in the industrial sector, recognized globally for our technical excellence, innovative approach, and unwavering commitment to quality and safety.</p>
+                        <p class="card-text">We aim to set new standards in the industry while contributing positively to the communities where we operate and promoting sustainable practices in all our projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4 mt-2">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-shield-alt fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Safety</h4>
+                        <p class="card-text">We prioritize the safety and well-being of our employees, clients, and all stakeholders in every project we undertake.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-gem fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Quality</h4>
+                        <p class="card-text">We are committed to delivering the highest quality in every aspect of our work, exceeding industry standards.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-lightbulb fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Innovation</h4>
+                        <p class="card-text">We continuously seek innovative solutions and embrace new technologies to solve complex engineering challenges.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="icon-box bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-handshake fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Integrity</h4>
+                        <p class="card-text">We conduct our business with the highest level of integrity, transparency, and ethical standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section py-5 mt-5" id="team">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Our Team</h6>
+                    <h2 class="display-5 fw-bold">The Experts Behind Our Success</h2>
+                    <p class="lead">Meet our talented team of professionals who make Industrial Solutions a leader in the industry.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for member in team_members %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="team-card h-100 card border-0 shadow-sm">
+                    <div class="team-img position-relative">
+                        <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="card-img-top">
+                        <div class="team-social position-absolute d-flex">
+                            {% if member.email %}
+                            <a href="mailto:{{ member.email }}" class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"><i class="fas fa-envelope"></i></a>
+                            {% endif %}
+                            {% if member.linkedin %}
+                            <a href="{{ member.linkedin }}" class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"><i class="fab fa-linkedin-in"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-1">{{ member.name }}</h5>
+                        <p class="text-muted mb-3">{{ member.position }}</p>
+                        <p class="card-text">{{ member.bio|truncatechars:150 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section py-5 bg-light mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Testimonials</h6>
+                    <h2 class="display-5 fw-bold">What Our Clients Say</h2>
+                    <p class="lead">Hear from our satisfied clients about their experience working with Industrial Solutions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-6 mb-4">
+                <div class="testimonial-card p-4 bg-white rounded shadow-sm">
+                    <div class="d-flex">
+                        {% if testimonial.photo %}
+                        <div class="testimonial-img me-4">
+                            <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}" class="rounded-circle" width="80" height="80">
+                        </div>
+                        {% else %}
+                        <div class="testimonial-img-placeholder me-4 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user fa-2x"></i>
+                        </div>
+                        {% endif %}
+                        <div>
+                            <div class="testimonial-text mb-3">
+                                <p class="mb-0"><i class="fas fa-quote-left text-primary me-2"></i>{{ testimonial.testimonial }}<i class="fas fa-quote-right text-primary ms-2"></i></p>
+                            </div>
+                            <div class="testimonial-author">
+                                <h5 class="mb-1">{{ testimonial.name }}</h5>
+                                {% if testimonial.company %}
+                                <p class="mb-0 text-muted">{{ testimonial.company }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 mt-5" style="background: linear-gradient(rgba(13, 110, 253, 0.9), rgba(13, 110, 253, 0.9)), url('/static/images/cta-bg.jpg') no-repeat center center; background-size: cover;">
+    <div class="container">
+        <div class="row justify-content-center text-center text-white">
+            <div class="col-lg-8">
+                <h2 class="display-4 fw-bold mb-4">Ready to Partner with Us?</h2>
+                <p class="lead mb-4">Join the many satisfied clients who have trusted Industrial Solutions with their engineering and construction projects. Contact us today to discuss your needs.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-light btn-lg rounded-pill px-5">Contact Us Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Implement smooth scrolling for team section anchor
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if URL has #team hash
+        if (window.location.hash === '#team') {
+            const teamSection = document.getElementById('team');
+            if (teamSection) {
+                teamSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Add smooth scroll for any anchors linking to #team
+        const teamLinks = document.querySelectorAll('a[href="#team"]');
+        teamLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const teamSection = document.getElementById('team');
+                if (teamSection) {
+                    teamSection.scrollIntoView({ behavior: 'smooth' });
+                    // Update URL without refreshing the page
+                    history.pushState(null, null, '#team');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %} 

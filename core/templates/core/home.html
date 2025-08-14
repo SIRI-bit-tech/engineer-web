@@ -1,0 +1,408 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Carousel Section -->
+<section class="carousel-section position-relative">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="height: 100vh; min-height: 600px; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/static/images/carousel-1.jpeg') no-repeat center center; background-size: cover;">
+                <div class="carousel-caption d-flex h-100 align-items-center justify-content-center">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h1 class="display-3 fw-bold mb-4">
+                                <span class="text-warning">Expert Engineering</span><br>
+                                <span class="text-white">&amp; Construction Solutions</span>
+                            </h1>
+                            <p class="lead mb-5">We provide professional engineering and construction services for industrial and commercial projects with a focus on quality, safety, and innovation.</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="{% url 'core:services' %}" class="btn btn-primary btn-lg rounded-pill px-4">Our Services</a>
+                                <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">Get a Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="height: 100vh; min-height: 600px; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/static/images/carousel-2.jpeg') no-repeat center center; background-size: cover;">
+                <div class="carousel-caption d-flex h-100 align-items-center justify-content-center">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h1 class="display-3 fw-bold mb-4">
+                                <span class="text-warning">We help Industries</span><br>
+                                <span class="text-white">Innovate and Grow</span>
+                            </h1>
+                            <p class="lead mb-5">Specialized in industrial projects with over 20 years of experience in mechanical, electrical, and civil engineering works.</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="{% url 'core:projects' %}" class="btn btn-primary btn-lg rounded-pill px-4">View Projects</a>
+                                <a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">About Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="height: 100vh; min-height: 600px; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/static/images/carousel-3.jpeg') no-repeat center center; background-size: cover;">
+                <div class="carousel-caption d-flex h-100 align-items-center justify-content-center">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h1 class="display-3 fw-bold mb-4">
+                                <span class="text-warning">Innovative Solutions</span><br>
+                                <span class="text-white">For Your Business</span>
+                            </h1>
+                            <p class="lead mb-5">Using the latest technologies and methodologies to deliver high-quality construction projects on time and within budget.</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="{% url 'core:contact' %}" class="btn btn-primary btn-lg rounded-pill px-4">Get Started</a>
+                                <a href="{% url 'core:services' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <div class="custom-shape-divider-bottom">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section py-5 mt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <img src="/static/images/about-img.jpg" alt="About Industrial Solutions" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-lg-6">
+                <div class="section-title mb-4">
+                    <h6 class="text-primary text-uppercase fw-bold">About Us</h6>
+                    <h2 class="display-5 fw-bold">Engineering Excellence Since 2000</h2>
+                </div>
+                <p class="lead mb-4">Industrial Solutions has been a leader in the engineering and construction industry for over 20 years, delivering high-quality projects across the industrial sector.</p>
+                <p class="mb-4">Our team of highly skilled engineers, project managers, and construction professionals work together to ensure that every project is completed on time, within budget, and to the highest quality standards. We pride ourselves on our commitment to safety, innovation, and client satisfaction.</p>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box bg-primary text-white rounded p-3 me-3">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Experienced Team</h5>
+                                <p class="mb-0">20+ years in industry</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box bg-primary text-white rounded p-3 me-3">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Quality Assurance</h5>
+                                <p class="mb-0">ISO 9001 certified</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'core:about' %}" class="btn btn-primary rounded-pill px-4">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5 bg-light mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Our Services</h6>
+                    <h2 class="display-5 fw-bold">Engineering & Construction Services</h2>
+                    <p class="lead">We offer a comprehensive range of engineering and construction services tailored to the needs of industrial and commercial clients.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="service-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                            <i class="{{ service.icon }}"></i>
+                        </div>
+                        <h4 class="card-title mb-3">{{ service.title }}</h4>
+                        <p class="card-text">{{ service.description|truncatechars:150 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-4">
+                        <a href="{% url 'core:services' %}" class="btn btn-outline-primary rounded-pill">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'core:services' %}" class="btn btn-primary rounded-pill px-4">View All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="projects-section py-5 mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Featured Projects</h6>
+                    <h2 class="display-5 fw-bold">Our Recent Work</h2>
+                    <p class="lead">Take a look at some of our recent engineering and construction projects.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card project-card h-100 border-0 shadow-sm">
+                    <div class="project-img position-relative">
+                        <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="card-img-top">
+                        <div class="project-overlay">
+                            <a href="{% url 'core:project_detail' project.id %}" class="btn btn-primary rounded-circle"><i class="fas fa-link"></i></a>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-2">{{ project.get_category_display }}</span>
+                        <h4 class="card-title mb-3"><a href="{% url 'core:project_detail' project.id %}" class="text-decoration-none text-dark">{{ project.title }}</a></h4>
+                        <p class="card-text">{{ project.description|truncatechars:100 }}</p>
+                        <div class="project-info">
+                            <p class="mb-0"><strong>Client:</strong> {{ project.client }}</p>
+                            <p class="mb-0"><strong>Location:</strong> {{ project.location }}</p>
+                            <p class="mb-0"><strong>Completed:</strong> {{ project.completed_date|date:"F Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'core:projects' %}" class="btn btn-primary rounded-pill px-4">View All Projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5 text-white mt-5" style="background-color: #002147;">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6">
+                <div class="stats-item">
+                    <div class="stats-icon mb-3">
+                        <i class="fas fa-building fa-3x"></i>
+                    </div>
+                    <h2 class="stats-number fw-bold mb-2 counter">500</h2>
+                    <p class="stats-text mb-0">Projects Completed</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-item">
+                    <div class="stats-icon mb-3">
+                        <i class="fas fa-users fa-3x"></i>
+                    </div>
+                    <h2 class="stats-number fw-bold mb-2 counter">150</h2>
+                    <p class="stats-text mb-0">Expert Engineers</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-item">
+                    <div class="stats-icon mb-3">
+                        <i class="fas fa-trophy fa-3x"></i>
+                    </div>
+                    <h2 class="stats-number fw-bold mb-2 counter">25</h2>
+                    <p class="stats-text mb-0">Awards Won</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-item">
+                    <div class="stats-icon mb-3">
+                        <i class="fas fa-smile-beam fa-3x"></i>
+                    </div>
+                    <h2 class="stats-number fw-bold mb-2 counter">350</h2>
+                    <p class="stats-text mb-0">Happy Clients</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section py-5 mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Testimonials</h6>
+                    <h2 class="display-5 fw-bold">What Our Clients Say</h2>
+                    <p class="lead">Don't just take our word for it - here's what our clients have to say about our services.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-6">
+                <div class="testimonial-card p-4 bg-light rounded shadow-sm">
+                    <div class="d-flex">
+                        {% if testimonial.photo %}
+                        <div class="testimonial-img me-4">
+                            <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}" class="rounded-circle" width="80" height="80">
+                        </div>
+                        {% else %}
+                        <div class="testimonial-img-placeholder me-4 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user fa-2x"></i>
+                        </div>
+                        {% endif %}
+                        <div>
+                            <div class="testimonial-text mb-3">
+                                <p class="mb-0"><i class="fas fa-quote-left text-primary me-2"></i>{{ testimonial.testimonial }}<i class="fas fa-quote-right text-primary ms-2"></i></p>
+                            </div>
+                            <div class="testimonial-author">
+                                <h5 class="mb-1">{{ testimonial.name }}</h5>
+                                {% if testimonial.company %}
+                                <p class="mb-0 text-muted">{{ testimonial.company }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section py-5 bg-light mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">Our Team</h6>
+                    <h2 class="display-5 fw-bold">Meet Our Experts</h2>
+                    <p class="lead">Our team of skilled professionals is dedicated to delivering exceptional results.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for member in team_members %}
+            <div class="col-md-6 col-lg-3">
+                <div class="team-card h-100 card border-0 shadow-sm">
+                    <div class="team-img position-relative">
+                        <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="card-img-top">
+                        <div class="team-social position-absolute d-flex">
+                            {% if member.email %}
+                            <a href="mailto:{{ member.email }}" class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"><i class="fas fa-envelope"></i></a>
+                            {% endif %}
+                            {% if member.linkedin %}
+                            <a href="{{ member.linkedin }}" class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"><i class="fab fa-linkedin-in"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h5 class="card-title mb-1">{{ member.name }}</h5>
+                        <p class="text-muted mb-0">{{ member.position }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'core:about' %}#team" class="btn btn-primary rounded-pill px-4">View Full Team</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 mt-5" style="background: linear-gradient(rgba(3, 5, 61, 0.9), rgba(255, 165, 0, 0.9)), url('/static/images/cta-bg.jpg') no-repeat center center; background-size: cover;">
+    <div class="container">
+        <div class="row justify-content-center text-center text-white">
+            <div class="col-lg-8">
+                <h2 class="display-4 fw-bold mb-4">Ready to Start Your Project?</h2>
+                <p class="lead mb-4">Contact us today for a free consultation and quote for your engineering or construction project. Our team is ready to help bring your vision to life.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-dark btn-lg rounded-pill px-5">Contact Us Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Hero Carousel Configuration
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize the carousel with options
+        var heroCarousel = document.getElementById('heroCarousel');
+        if (heroCarousel) {
+            var carousel = new bootstrap.Carousel(heroCarousel, {
+                interval: 5000,  // Change slides every 5 seconds
+                pause: 'hover',  // Pause on mouse hover
+                ride: 'carousel', // Auto-start cycling
+                wrap: true       // Continuously cycle
+            });
+        }
+        
+        // Simple counter animation for stats section
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        // Function to check if element is in viewport
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Function to animate counter
+        function animateCounter() {
+            counters.forEach(counter => {
+                if (isInViewport(counter) && !counter.classList.contains('counted')) {
+                    counter.classList.add('counted');
+                    const target = +counter.innerText;
+                    let count = 0;
+                    const inc = target / speed;
+                    const updateCount = () => {
+                        if (count < target) {
+                            count += inc;
+                            counter.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 1);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                }
+            });
+        }
+
+        // Initial check
+        animateCounter();
+
+        // Check on scroll
+        window.addEventListener('scroll', animateCounter);
+    });
+</script>
+{% endblock %}

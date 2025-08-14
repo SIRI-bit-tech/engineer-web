@@ -1,0 +1,335 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block meta_description %}Get in touch with Industrial Solutions. Contact us for engineering and construction services, project inquiries, or general questions.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5 bg-light" style="margin-top: 76px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{% url 'core:home' %}" class="text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info Section -->
+<section class="contact-info py-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title mb-4">
+                    <h6 class="text-primary text-uppercase fw-bold">Get In Touch</h6>
+                    <h2 class="display-5 fw-bold">We're Here to Help</h2>
+                    <p class="lead">Contact us for any questions, inquiries, or to request a quote for your project.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="contact-item text-center p-4 bg-white rounded shadow-sm h-100">
+                    <div class="contact-icon bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="fas fa-map-marker-alt fa-2x"></i>
+                    </div>
+                    <h4 class="mb-3">Our Location</h4>
+                    <p class="mb-0">123 Industrial Way<br>New York, NY 10001<br>United States</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-item text-center p-4 bg-white rounded shadow-sm h-100">
+                    <div class="contact-icon bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="fas fa-phone fa-2x"></i>
+                    </div>
+                    <h4 class="mb-3">Phone Number</h4>
+                    <p class="mb-1">Main: <a href="tel:+15551234567" class="text-decoration-none">+1 (555) 123-4567</a></p>
+                    <p class="mb-0">Support: <a href="tel:+15559876543" class="text-decoration-none">+1 (555) 987-6543</a></p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-item text-center p-4 bg-white rounded shadow-sm h-100">
+                    <div class="contact-icon bg-primary text-white rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="fas fa-envelope fa-2x"></i>
+                    </div>
+                    <h4 class="mb-3">Email Address</h4>
+                    <p class="mb-1">Info: <a href="mailto:info@industrialsolutions.com" class="text-decoration-none">info@industrialsolutions.com</a></p>
+                    <p class="mb-0">Support: <a href="mailto:support@industrialsolutions.com" class="text-decoration-none">support@industrialsolutions.com</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form & Map Section -->
+<section class="contact-form-section py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="contact-form bg-white p-4 rounded shadow-sm">
+                    <h3 class="mb-4">Send Us a Message</h3>
+                    
+                    {% if messages %}
+                    <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                        {% for message in messages %}
+                            {{ message }}
+                        {% endfor %}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post" action="{% url 'core:contact' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.name.id_for_label }}" class="form-label">Your Name <span class="text-danger">*</span></label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.name.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.email.id_for_label }}" class="form-label">Your Email <span class="text-danger">*</span></label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.email.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="{{ form.subject.id_for_label }}" class="form-label">Subject <span class="text-danger">*</span></label>
+                                    {{ form.subject }}
+                                    {% if form.subject.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.subject.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="{{ form.message.id_for_label }}" class="form-label">Message <span class="text-danger">*</span></label>
+                                    {{ form.message }}
+                                    {% if form.message.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.message.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary rounded-pill px-4">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="map-container rounded shadow-sm overflow-hidden">
+                    <!-- Google Maps Embed -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343035!2d-74.00425872438094!3d40.74076097132708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1680887053693!5m2!1sen!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Business Hours Section -->
+<section class="business-hours py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="hours-card bg-white p-4 rounded shadow-sm">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <h3 class="mb-4">Business Hours</h3>
+                            <ul class="list-unstyled hours-list mb-0">
+                                <li class="d-flex justify-content-between mb-2">
+                                    <span class="day">Monday - Friday:</span>
+                                    <span class="time">8:00 AM - 5:00 PM</span>
+                                </li>
+                                <li class="d-flex justify-content-between mb-2">
+                                    <span class="day">Saturday:</span>
+                                    <span class="time">9:00 AM - 1:00 PM</span>
+                                </li>
+                                <li class="d-flex justify-content-between mb-0">
+                                    <span class="day">Sunday:</span>
+                                    <span class="time">Closed</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="mb-4">Follow Us</h3>
+                            <p class="mb-3">Connect with us on social media to stay updated with our latest projects and news.</p>
+                            <div class="social-icons">
+                                <a href="#" class="btn btn-outline-primary me-2 mb-2"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="btn btn-outline-primary me-2 mb-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="btn btn-outline-primary me-2 mb-2"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="btn btn-outline-primary mb-2"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQs Section -->
+<section class="faqs-section py-5 bg-light mt-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h6 class="text-primary text-uppercase fw-bold">FAQs</h6>
+                    <h2 class="display-5 fw-bold">Frequently Asked Questions</h2>
+                    <p class="lead">Find answers to common questions about our services and processes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    <!-- FAQ Item 1 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                What types of projects do you handle?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We handle a wide range of engineering and construction projects, including industrial facilities, commercial buildings, infrastructure development, mechanical installations, electrical systems, and more. Our team of experts is equipped to manage projects of various sizes and complexities.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                How do I request a quote for my project?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can request a quote by filling out our contact form on this page, calling our office directly, or sending us an email with details about your project. We'll get back to you within 24-48 hours to discuss your requirements and provide a detailed quote.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                What is your typical project timeline?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Project timelines vary depending on the scope, complexity, and specific requirements. After our initial consultation, we'll provide you with a detailed project plan that includes estimated timelines for each phase. We pride ourselves on delivering projects on schedule and within budget.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 4 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                Do you provide ongoing maintenance services?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we offer comprehensive maintenance services for all our projects. We can create customized maintenance plans based on your specific needs to ensure the longevity and optimal performance of your systems and facilities.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 5 -->
+                    <div class="accordion-item border-0 shadow-sm">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                Are you licensed and insured?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we are fully licensed, bonded, and insured. We maintain all necessary certifications and stay current with industry standards and regulations to ensure the highest level of professionalism and safety in all our projects.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Contact item styling */
+    .contact-item {
+        transition: transform 0.3s ease;
+    }
+    
+    .contact-item:hover {
+        transform: translateY(-10px);
+    }
+    
+    /* Form styling */
+    .form-control:focus {
+        border-color: var(--bs-primary);
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    
+    /* Accordion styling */
+    .accordion-item {
+        border-radius: 0.5rem !important;
+        overflow: hidden;
+    }
+    
+    .accordion-button:not(.collapsed) {
+        background-color: var(--bs-primary);
+        color: white;
+    }
+    
+    .accordion-button:focus {
+        box-shadow: none;
+    }
+    
+    .accordion-button::after {
+        background-size: 1rem;
+    }
+    
+    /* Business hours styling */
+    .hours-list .day {
+        font-weight: 600;
+    }
+    
+    .hours-list .time {
+        color: var(--bs-primary);
+    }
+    
+    /* Map styling */
+    .map-container {
+        height: 100%;
+        min-height: 450px;
+    }
+    
+    .map-container iframe {
+        height: 100%;
+    }
+</style>
+{% endblock %}

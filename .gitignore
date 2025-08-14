@@ -1,0 +1,36 @@
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.db
+
+# IDE specific
+.vscode/
+
+# Django specific
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+
+# Media folder - exclude all uploaded files
+media/
+
+# Virtual Environment
+venv/
+.env
+
+# Django migrations
+!*/migrations/
+!*/migrations/*.py
+!*/migrations/*.pyc
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+
+# Local settings
+*.local
